@@ -1,0 +1,12 @@
+com\mycompany\puntodeventa\Ventas$1.class
+com\mycompany\puntodeventa\PruebaConexion.class
+com\mycompany\conexion\Conexion.class
+com\mycompany\puntodeventa\Productos.class
+com\mycompany\modelo\Venta.class
+com\mycompany\puntodeventa\MenuPrincipal.class
+com\mycompany\dao\VentaDAO.class
+com\mycompany\formularios\FormularioProducto.class
+com\mycompany\dao\ProductoDAO.class
+com\mycompany\puntodeventa\Ventas.class
+com\mycompany\modelo\Producto.class
+com\mycompany\puntodeventa\Login.class
