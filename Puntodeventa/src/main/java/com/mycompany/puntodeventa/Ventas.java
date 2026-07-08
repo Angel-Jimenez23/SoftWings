@@ -7,6 +7,8 @@ import java.awt.*;
 import com.mycompany.dao.ProductoDAO;
 import com.mycompany.modelo.Producto;
 import java.util.List;
+import com.mycompany.dao.VentaDAO;
+import com.mycompany.modelo.Venta;
 
 public class Ventas extends JFrame{
 
@@ -16,6 +18,7 @@ public class Ventas extends JFrame{
     private final Color DORADO = new Color(212,175,55);
     private final Color BLANCO = Color.WHITE;
     private ProductoDAO productoDAO = new ProductoDAO();
+    private VentaDAO ventaDAO = new VentaDAO();
 
     
     private JPanel panelMenu;
@@ -436,16 +439,55 @@ private void cobrar(){
         return;
 
     }
+    Venta venta = new Venta();
+
+double total = 0;
+
+for (int i = 0; i < modelo.getRowCount(); i++) {
+
+    total += (double) modelo.getValueAt(i, 4);
+
+}
+
+venta.setTotal(total);
+
+int idVenta = ventaDAO.registrarVenta(venta);
+
+for (int i = 0; i < modelo.getRowCount(); i++) {
+
+    int idProducto = (int) modelo.getValueAt(i, 0);
+
+    int cantidad = (int) modelo.getValueAt(i, 2);
+
+    double precio = (double) modelo.getValueAt(i, 3);
+
+    boolean detalleGuardado = ventaDAO.registrarDetalle(
+            idVenta,
+            idProducto,
+            cantidad,
+            precio
+    );
+
+    if (!detalleGuardado) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Error al guardar el detalle de la venta.");
+
+        return;
+
+    }
+
+}
 
     JOptionPane.showMessageDialog(
+        this,
+        "Venta realizada correctamente.\n\n"
+        + "Folio: " + idVenta
+);
 
-            this,
+limpiarVenta();
 
-            "Venta realizada correctamente.\n"+
-
-            lblTotal.getText());
-
-    limpiarVenta();
-
+limpiarVenta();
 }
 }
